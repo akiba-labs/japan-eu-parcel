@@ -1,0 +1,529 @@
+{
+  "name": "Japan EU Parcel Check",
+  "site": "https://akiba-labs.github.io/japan-eu-parcel/",
+  "rulesJson": "https://akiba-labs.github.io/japan-eu-parcel/rules.json",
+  "rulesAsOf": "2026-11-11",
+  "disclaimer": "Educational checklist, not customs, tax or legal advice; not affiliated with Japan Post, the European Commission or any customs authority. Built from Japan Post's 2026-11-09 EU table and the Commission's 2026-10-05 guidance; conditions change often. Japan Post and destination customs decide; check Japan Post's country conditions (国際郵便条件表) and the post-office counter before you send.",
+  "disclaimerShort": "Educational checklist, not customs, tax or legal advice; not affiliated with Japan Post, Zonos, the European Commission or any customs authority. Conditions change often; Japan Post and destination customs decide. Check Japan Post's country conditions and the counter before you send.",
+  "honesty": "Rules as of 2026-11-11 from Japan Post's 2026-11-09 EU notice (続報6), its 2026-11-04 country-conditions change, the UGX notice and the European Commission's guidance (version 5 Oct 2026). It does not compute VAT, courier or Zonos fees, or normal duty rates.",
+  "agentAccess": {
+    "browserChecker": "https://akiba-labs.github.io/japan-eu-parcel/",
+    "rulesJson": "https://akiba-labs.github.io/japan-eu-parcel/rules.json",
+    "jsonApiAvailable": false,
+    "mcpToolAvailable": false,
+    "note": "The JSON API and the MCP tool japan_eu_parcel_check are not available while the Vercel host is down. Use the browser checker or this rules JSON."
+  },
+  "b2cTable": {
+    "source": "https://www.post.japanpost.jp/service/send/oversea/information/2026/1109_01.html",
+    "sale": {
+      "upTo45": "€3 duty + €2 UHF per item",
+      "from45To150": "€3 duty + €2 UHF per item",
+      "over150": "EU common tariff + €2 UHF per item"
+    },
+    "gift": {
+      "upTo45": "duty exempt",
+      "over45": "EU common tariff"
+    },
+    "b2bAndOther": "EU common tariff",
+    "saleMeans": "the sender is the seller (individual or company): online sales, flea-market apps, auctions, your own shop",
+    "perItem": "Japan Post: charged per contents item, not per HS code. EU: an item is goods sharing the same tariff classification and description (and origin where declared), charged per declaration line whatever the quantity."
+  },
+  "flatDuty": {
+    "eur": 3,
+    "from": "2026-07-01",
+    "until": "2028-07-01",
+    "scope": "consignments with intrinsic value up to €150 sold at a distance (IOSS goods and postal consignments)",
+    "note": "Temporary (Reg. (EU) 2026/382); the Commission assesses by 2027-12-01 whether to extend it."
+  },
+  "unionHandlingFee": {
+    "eur": 2,
+    "from": "2026-11-01",
+    "scope": "goods sold in distance sales, any value",
+    "note": "Not temporary; not refunded even on returns or refusal. Not charged on gifts between private individuals."
+  },
+  "pid": {
+    "from": "2026-11-01",
+    "scope": "B2C ≤ €150",
+    "how": "Submit with Zonos's app (DDP). DAP parcels can be posted without PID for the time being (Japan Post).",
+    "types": [
+      "M-PID: shop/marketplace product ID or SKU (required)",
+      "NS-PID: maker part / model number (required; a standard barcode can stand in)",
+      "S-PID: JAN / EAN / UPC / GTIN / ISBN (if one exists)"
+    ]
+  },
+  "germany": {
+    "from": "2026-11-09",
+    "rule": "Japan Post does not accept B2C (online-sale) mail to Germany, any mail type, with or without IOSS. Gifts and other mail are not covered by this ban."
+  },
+  "ugx": {
+    "note": "Japan Post offers its UGX courier where DDP by post is not possible (not Cyprus or Greece); UGX (通常) stopped for Europe from 2026-10-30, so it means UGXプライム or UGX越境EC配送サービス, which need a contract.",
+    "source": "https://www.post.japanpost.jp/service/send/oversea/information/2026/1022_01.html"
+  },
+  "ddp": {
+    "how": "Import declaration, PID, prepayment and label in Zonos's Prepay app or dashboard (Zonos charges a fee). Not on post-office tablets. The label must come from Zonos (DDP + 13-digit Declaration ID)."
+  },
+  "countries": [
+    {
+      "code": "AT",
+      "en": "Austria",
+      "ja": "オーストリア",
+      "iossDdp": false,
+      "iossDap": false,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "BE",
+      "en": "Belgium",
+      "ja": "ベルギー",
+      "iossDdp": true,
+      "iossDap": false,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "BG",
+      "en": "Bulgaria",
+      "ja": "ブルガリア",
+      "iossDdp": false,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "HR",
+      "en": "Croatia",
+      "ja": "クロアチア",
+      "iossDdp": false,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "CY",
+      "en": "Cyprus",
+      "ja": "キプロス",
+      "iossDdp": false,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": false
+    },
+    {
+      "code": "CZ",
+      "en": "Czechia",
+      "ja": "チェコ",
+      "iossDdp": false,
+      "iossDap": false,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "DK",
+      "en": "Denmark",
+      "ja": "デンマーク",
+      "iossDdp": true,
+      "iossDap": false,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "EE",
+      "en": "Estonia",
+      "ja": "エストニア",
+      "iossDdp": true,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "FI",
+      "en": "Finland",
+      "ja": "フィンランド",
+      "iossDdp": true,
+      "iossDap": false,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "FR",
+      "en": "France",
+      "ja": "フランス",
+      "iossDdp": true,
+      "iossDap": false,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "GF",
+      "en": "French Guiana",
+      "ja": "仏領ギアナ",
+      "iossDdp": true,
+      "iossDap": false,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "DE",
+      "en": "Germany",
+      "ja": "ドイツ",
+      "iossDdp": false,
+      "iossDap": false,
+      "noIoss": false,
+      "ugx": true
+    },
+    {
+      "code": "GR",
+      "en": "Greece",
+      "ja": "ギリシャ",
+      "iossDdp": false,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": false
+    },
+    {
+      "code": "GP",
+      "en": "Guadeloupe",
+      "ja": "ガドループ",
+      "iossDdp": true,
+      "iossDap": false,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "HU",
+      "en": "Hungary",
+      "ja": "ハンガリー",
+      "iossDdp": false,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "IE",
+      "en": "Ireland",
+      "ja": "アイルランド",
+      "iossDdp": false,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "IT",
+      "en": "Italy",
+      "ja": "イタリア",
+      "iossDdp": true,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "LV",
+      "en": "Latvia",
+      "ja": "ラトビア",
+      "iossDdp": false,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "LT",
+      "en": "Lithuania",
+      "ja": "リトアニア",
+      "iossDdp": false,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "LU",
+      "en": "Luxembourg",
+      "ja": "ルクセンブルク",
+      "iossDdp": true,
+      "iossDap": false,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "MT",
+      "en": "Malta",
+      "ja": "マルタ",
+      "iossDdp": true,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "MQ",
+      "en": "Martinique",
+      "ja": "マルチニーク",
+      "iossDdp": true,
+      "iossDap": false,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "MC",
+      "en": "Monaco",
+      "ja": "モナコ",
+      "iossDdp": true,
+      "iossDap": false,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "NL",
+      "en": "Netherlands",
+      "ja": "オランダ",
+      "iossDdp": true,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "PL",
+      "en": "Poland",
+      "ja": "ポーランド",
+      "iossDdp": false,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "PT",
+      "en": "Portugal",
+      "ja": "ポルトガル",
+      "iossDdp": false,
+      "iossDap": false,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "RE",
+      "en": "Réunion",
+      "ja": "レユニオン",
+      "iossDdp": true,
+      "iossDap": false,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "RO",
+      "en": "Romania",
+      "ja": "ルーマニア",
+      "iossDdp": false,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "SK",
+      "en": "Slovakia",
+      "ja": "スロバキア",
+      "iossDdp": true,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "SI",
+      "en": "Slovenia",
+      "ja": "スロベニア",
+      "iossDdp": false,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "ES",
+      "en": "Spain",
+      "ja": "スペイン",
+      "iossDdp": true,
+      "iossDap": true,
+      "noIoss": true,
+      "ugx": true
+    },
+    {
+      "code": "SE",
+      "en": "Sweden",
+      "ja": "スウェーデン",
+      "iossDdp": true,
+      "iossDap": false,
+      "noIoss": true,
+      "ugx": true
+    }
+  ],
+  "tableDate": "2026-11-09",
+  "japanPostTable": {
+    "アイルランド": [
+      "×",
+      "〇",
+      "〇"
+    ],
+    "イタリア": [
+      "〇",
+      "〇",
+      "〇"
+    ],
+    "エストニア": [
+      "〇",
+      "〇",
+      "〇"
+    ],
+    "オーストリア": [
+      "×",
+      "×",
+      "〇"
+    ],
+    "オランダ": [
+      "〇",
+      "〇",
+      "〇"
+    ],
+    "ガドループ": [
+      "〇",
+      "×",
+      "〇"
+    ],
+    "キプロス": [
+      "×",
+      "〇",
+      "〇"
+    ],
+    "ギリシャ": [
+      "×",
+      "〇",
+      "〇"
+    ],
+    "クロアチア": [
+      "×",
+      "〇",
+      "〇"
+    ],
+    "スウェーデン": [
+      "〇",
+      "×",
+      "〇"
+    ],
+    "スペイン": [
+      "〇",
+      "〇",
+      "〇"
+    ],
+    "スロバキア": [
+      "〇",
+      "〇",
+      "〇"
+    ],
+    "スロベニア": [
+      "×",
+      "〇",
+      "〇"
+    ],
+    "チェコ": [
+      "×",
+      "×",
+      "〇"
+    ],
+    "デンマーク": [
+      "〇",
+      "×",
+      "〇"
+    ],
+    "ドイツ": [
+      "×",
+      "×",
+      "×"
+    ],
+    "ハンガリー": [
+      "×",
+      "〇",
+      "〇"
+    ],
+    "フィンランド": [
+      "〇",
+      "×",
+      "〇"
+    ],
+    "フランス": [
+      "〇",
+      "×",
+      "〇"
+    ],
+    "仏領ギアナ": [
+      "〇",
+      "×",
+      "〇"
+    ],
+    "ブルガリア": [
+      "×",
+      "〇",
+      "〇"
+    ],
+    "ベルギー": [
+      "〇",
+      "×",
+      "〇"
+    ],
+    "ポーランド": [
+      "×",
+      "〇",
+      "〇"
+    ],
+    "ポルトガル": [
+      "×",
+      "×",
+      "〇"
+    ],
+    "マルタ": [
+      "〇",
+      "〇",
+      "〇"
+    ],
+    "マルチニーク": [
+      "〇",
+      "×",
+      "〇"
+    ],
+    "モナコ": [
+      "〇",
+      "×",
+      "〇"
+    ],
+    "ラトビア": [
+      "×",
+      "〇",
+      "〇"
+    ],
+    "リトアニア": [
+      "×",
+      "〇",
+      "〇"
+    ],
+    "ルーマニア": [
+      "×",
+      "〇",
+      "〇"
+    ],
+    "ルクセンブルク": [
+      "〇",
+      "×",
+      "〇"
+    ],
+    "レユニオン": [
+      "〇",
+      "×",
+      "〇"
+    ]
+  },
+  "sources": [
+    "https://www.post.japanpost.jp/service/send/oversea/information/2026/1109_01.html",
+    "https://www.post.japanpost.jp/service/send/oversea/information/2026/1104_01.html",
+    "https://www.post.japanpost.jp/service/send/oversea/information/2026/1022_01.html",
+    "https://www.post.japanpost.jp/service/send/oversea/information/overview.pdf",
+    "https://www.post.japanpost.jp/cgi-kokusai/index.php",
+    "https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en",
+    "https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs+Guidance+on+EUR+3+customs+duty.pdf",
+    "https://www.consilium.europa.eu/en/policies/eu-action-influx-of-small-parcels/",
+    "https://www.revenue.ie/en/customs/individuals/union-handling-fee/index.aspx"
+  ]
+}

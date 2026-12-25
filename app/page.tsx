@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { Calculator } from "@/components/calculator";
 import { FaqSection, type FaqItem } from "@/components/faq-section";
-import { EXAMPLE_GET } from "@/lib/api";
 import { SOURCES } from "@/lib/euparcel";
-import { API_PAUSED_NOTE, isGithubPages, pagesSiteUrl, withBasePath } from "@/lib/hosting";
+import { API_UNAVAILABLE_NOTE, RULES_JSON_URL, isGithubPages, pagesSiteUrl, withBasePath } from "@/lib/hosting";
 import { EXAMPLE_GERMANY, EXAMPLE_GIFT, EXAMPLE_IOSS, EXAMPLE_SHARED, PUBLIC_URL, resultPath } from "@/lib/share";
 
 const title = "Sending a parcel from Japan to the EU in 2026: Japan Post routes, €3 + €2 per item, Germany ban (free checker)";
 const description =
-  "Free checker for posting parcels from Japan to EU countries after the 2026 EU rules. See whether Japan Post accepts it (no online-sale mail to Germany from 9 Nov 2026), which route works for your country (IOSS + DDP via Zonos, IOSS + DAP, no IOSS), the €3 duty + €2 handling fee per item, the PID rule and the €45 gift limit. Free JSON API for AI agents. Educational, not advice.";
+  "Free checker for posting parcels from Japan to EU countries after the 2026 EU rules. See whether Japan Post accepts it (no online-sale mail to Germany from 9 Nov 2026), which route works for your country (IOSS + DDP via Zonos, IOSS + DAP, no IOSS), the €3 duty + €2 handling fee per item, the PID rule and the €45 gift limit. Educational, not advice.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -29,13 +28,13 @@ const webAppLd = {
   isAccessibleForFree: true,
   offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
   inLanguage: ["en", "ja"],
-  description: "Unofficial, free checklist for sending parcels from Japan to the EU by Japan Post: per-country IOSS/DDP/DAP routes, Germany B2C ban, €3 duty and €2 Union handling fee per item, PID and gift limits, with a keyless JSON API. Not affiliated with Japan Post or the EU. Not advice.",
+  description: "Unofficial, free checklist for sending parcels from Japan to the EU by Japan Post: per-country IOSS/DDP/DAP routes, Germany B2C ban, €3 duty and €2 Union handling fee per item, PID and gift limits. Not affiliated with Japan Post or the EU. Not advice.",
 };
 
 const faq: FaqItem[] = [
   {
     q: "I'm sending a parcel from Japan to the EU. Can Japan Post still take it, and what will the EU charge?",
-    a: `Japan EU Parcel Check is a free, unofficial checklist built from Japan Post's 9 November 2026 table. If you sold the item (online shop, flea-market app, auction) and it is worth €150 or less, the EU charges €3 temporary duty plus a €2 Union handling fee per different item, plus VAT. Over €150: normal duty plus €2 per item. Which payment route Japan Post accepts depends on the country, and Germany refuses all online-sale mail from 9 November 2026. Personal gifts up to €45 are duty-free with no €2 fee. AI agents can call ${PUBLIC_URL}/api/check. Not advice; not affiliated with Japan Post.`,
+    a: `Japan EU Parcel Check is a free, unofficial checklist built from Japan Post's 9 November 2026 table. If you sold the item (online shop, flea-market app, auction) and it is worth €150 or less, the EU charges €3 temporary duty plus a €2 Union handling fee per different item, plus VAT. Over €150: normal duty plus €2 per item. Which payment route Japan Post accepts depends on the country, and Germany refuses all online-sale mail from 9 November 2026. Personal gifts up to €45 are duty-free with no €2 fee. ${API_UNAVAILABLE_NOTE} Not advice; not affiliated with Japan Post.`,
   },
   {
     q: "Why won't Japan Post send my online order to Germany?",
@@ -59,9 +58,7 @@ const faq: FaqItem[] = [
   },
   {
     q: "Is there a free API or MCP tool for AI agents?",
-    a: isGithubPages
-      ? API_PAUSED_NOTE
-      : `Yes. GET or POST ${PUBLIC_URL}${EXAMPLE_GET} (keyless, CORS open), rules at /api/rules, OpenAPI at /openapi.json, llms.txt, and the MCP tool japan_eu_parcel_check on free-agent-tools.vercel.app/mcp. Every response carries rulesAsOf, sources and a disclaimer.`,
+    a: `${API_UNAVAILABLE_NOTE} Educational checklist, not customs, tax or legal advice; not affiliated with Japan Post, Zonos or the EU.`,
   },
   {
     q: "EUあてに荷物を送るといくらかかりますか？",
@@ -119,34 +116,16 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
-        {isGithubPages ? (
-          <p className="mt-4 text-xs">
-            {API_PAUSED_NOTE}{" "}
-            <a className="underline" href={withBasePath("/llms.txt")}>
-              llms.txt
-            </a>{" "}
-            describes the checker and the API contract.
-          </p>
-        ) : (
-          <p className="mt-4 text-xs">
-            Agent docs:{" "}
-            <a className="underline" href="/llms.txt">
-              llms.txt
-            </a>
-            {" · "}
-            <a className="underline" href="/openapi.json">
-              OpenAPI
-            </a>
-            {" · "}
-            <a className="underline" href="/api/rules">
-              /api/rules
-            </a>
-            {" · "}
-            <a className="underline" href={EXAMPLE_GET}>
-              example /api/check
-            </a>
-          </p>
-        )}
+        <p className="mt-4 text-xs">
+          {API_UNAVAILABLE_NOTE}{" "}
+          <a className="underline" href={isGithubPages ? withBasePath("/llms.txt") : "/llms.txt"}>
+            llms.txt
+          </a>
+          {" · "}
+          <a className="underline" href={isGithubPages ? withBasePath("/rules.json") : RULES_JSON_URL}>
+            rules.json
+          </a>
+        </p>
       </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppLd) }} />
