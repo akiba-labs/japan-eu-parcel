@@ -18,7 +18,7 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", gap: 24, fontSize: 22, color: "#9b9588" }}>
           <span style={{ color: "#99f6e4" }}>32 destinations</span>
           <span>Sale · gift · B2B</span>
-          <span>Free JSON API · no login</span>
+          <span>Browser checker · no login</span>
         </div>
       </div>
     ),

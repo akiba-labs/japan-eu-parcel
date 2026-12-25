@@ -18,7 +18,7 @@
  * 5. List pages that read searchParams (this repo: app/r) in EXTRA_STASH.
  *    Route handlers (route.ts/js) are stashed automatically.
  * 6. When NEXT_PUBLIC_GITHUB_PAGES=1, point /r links at the calculator
- *    and replace API/OpenAPI links with hosting.API_PAUSED_NOTE.
+ *    and say the JSON API and MCP tool are unavailable while Vercel is down.
  *    Prefix raw <a href="/..."> with withBasePath (next/link already
  *    applies basePath). Keep sitemap/robots/metadataBase on
  *    NEXT_PUBLIC_SITE_URL for the Pages build only.
@@ -142,16 +142,13 @@ function writeNojekyll() {
   writeFileSync(join(root, "out", ".nojekyll"), "");
 }
 
-function annotateLlms() {
-  const file = join(root, "out", "llms.txt");
-  if (!existsSync(file)) return;
-  const banner = [
-    "> Static GitHub Pages copy. The calculator on this site works.",
-    "> The agent API returns when hosting is back. The JSON API, OpenAPI, plugin manifest, share-result links, and preview images below are part of that API.",
-    "",
-    "",
-  ].join("\n");
-  writeFileSync(file, banner + readFileSync(file, "utf8"));
+function copyRulesJson() {
+  const from = join(root, "public", "rules.json");
+  const to = join(root, "out", "rules.json");
+  if (!existsSync(from)) {
+    throw new Error("missing public/rules.json; run scripts/write-rules-json.ts first");
+  }
+  writeFileSync(to, readFileSync(from));
 }
 
 process.on("SIGINT", () => {
@@ -178,7 +175,7 @@ try {
   code = built.status ?? 1;
   if (code === 0) {
     writeNojekyll();
-    annotateLlms();
+    copyRulesJson();
     const checked = spawnSync(
       process.execPath,
       [

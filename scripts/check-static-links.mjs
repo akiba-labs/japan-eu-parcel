@@ -208,6 +208,57 @@ else {
   if (robots.includes("vercel.app")) failures.push("robots.txt still points at vercel.app");
 }
 
+const llmsPath = join(outDir, "llms.txt");
+const rulesPath = join(outDir, "rules.json");
+if (!existsSync(llmsPath)) failures.push("missing llms.txt");
+else {
+  const llms = readFileSync(llmsPath, "utf8");
+  if (!/^Site:\s*https:\/\/akiba-labs\.github\.io\/japan-eu-parcel\/?\s*$/m.test(llms)) {
+    failures.push("llms.txt Site line is not the GitHub Pages URL");
+  }
+  if (!llms.includes("https://akiba-labs.github.io/japan-eu-parcel/rules.json")) {
+    failures.push("llms.txt does not link rules.json");
+  }
+  if (!/JSON API and the MCP tool japan_eu_parcel_check are not available/i.test(llms)) {
+    failures.push("llms.txt does not say the JSON API and MCP tool are unavailable");
+  }
+  if (/AI agents can call https:\/\/japan-eu-parcel\.vercel\.app\/api\/check/.test(llms)) {
+    failures.push("llms.txt still tells agents to call the Vercel API");
+  }
+  if (/^(GET|POST) https:\/\/japan-eu-parcel\.vercel\.app\/api\/check/m.test(llms)) {
+    failures.push("llms.txt still documents live GET/POST calls to the Vercel API");
+  }
+  if (/MCP:\s*tool japan_eu_parcel_check/.test(llms)) {
+    failures.push("llms.txt still lists japan_eu_parcel_check as an available MCP tool");
+  }
+}
+if (!existsSync(rulesPath)) failures.push("missing rules.json");
+else {
+  try {
+    const rules = JSON.parse(readFileSync(rulesPath, "utf8"));
+    if (!rules || typeof rules !== "object") failures.push("rules.json is not an object");
+    else {
+      if (!String(rules.disclaimer || "").includes("Educational checklist, not customs, tax or legal advice")) {
+        failures.push("rules.json is missing the disclaimer");
+      }
+      if (!Array.isArray(rules.countries) || rules.countries.length !== 32) {
+        failures.push("rules.json countries list is missing or incomplete");
+      }
+      if (!rules.japanPostTable || Object.keys(rules.japanPostTable).length !== 32) {
+        failures.push("rules.json japanPostTable is missing or incomplete");
+      }
+    }
+  } catch {
+    failures.push("rules.json is not valid JSON");
+  }
+}
+if (home.includes("AI agents can call https://japan-eu-parcel.vercel.app/api/check")) {
+  failures.push("homepage still tells agents to call the Vercel API");
+}
+if (!home.includes("not available while the Vercel host is down")) {
+  failures.push("homepage does not say the JSON API and MCP tool are unavailable");
+}
+
 const unique = [...new Set(failures)];
 if (unique.length) {
   console.error(`Link check failed (${unique.length}):`);

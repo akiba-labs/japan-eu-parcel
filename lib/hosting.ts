@@ -1,7 +1,12 @@
 /** GitHub Pages static export. Unset for the Vercel build, so link helpers stay no-ops. */
 export const isGithubPages = process.env.NEXT_PUBLIC_GITHUB_PAGES === "1";
 
-export const API_PAUSED_NOTE = "The agent API returns when hosting is back.";
+export const PAGES_SITE_URL = "https://akiba-labs.github.io/japan-eu-parcel";
+export const RULES_JSON_URL = `${PAGES_SITE_URL}/rules.json`;
+
+/** Agent-facing status while the Vercel host is down. */
+export const API_UNAVAILABLE_NOTE =
+  "The JSON API and the MCP tool japan_eu_parcel_check are not available while the Vercel host is down. The checker at https://akiba-labs.github.io/japan-eu-parcel/ works in the browser. Agents can read the current rules at https://akiba-labs.github.io/japan-eu-parcel/rules.json.";
 
 /** Site origin for this build. Falls back to the Vercel URL when Pages env is unset. */
 export function pagesSiteUrl(fallback: string): string {
